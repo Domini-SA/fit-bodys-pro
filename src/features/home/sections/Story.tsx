@@ -1,6 +1,10 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useRef, useState, type KeyboardEvent } from 'react';
 
+import kettlebellsImg from '@/assets/photos/kettlebells-row.jpg';
+import loadedBarbellImg from '@/assets/photos/loaded-barbell.jpg';
+import platesImg from '@/assets/photos/plates-closeup.jpg';
+import trainerImg from '@/assets/photos/trainer-from-behind.jpg';
 import { audience, author, how, inside, license, problem, sample } from '@/shared/content';
 import { cn, ContentRow, LoadedBar, Plate, Reveal, Section } from '@/shared/design-system';
 import { duration, easing, revealVariants, rowVariants } from '@/shared/motion/tokens';
@@ -25,6 +29,17 @@ export function Problem() {
           </Reveal>
         ))}
       </div>
+      <Reveal i={4} className="mt-12 md:mt-16">
+        <img
+          src={kettlebellsImg}
+          alt="A row of worn iron kettlebells lined up on a gym floor"
+          width={1024}
+          height={683}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[16/9] w-full rounded-sm object-cover object-[75%_50%] md:aspect-[3/1]"
+        />
+      </Reveal>
     </Section>
   );
 }
@@ -51,6 +66,17 @@ export function Inside() {
         </div>
         <div className="order-1 lg:order-2 lg:pt-2">
           <LoadedBar trigger="view" numbers collarAt="38%" className="[--h:6.5rem] md:[--h:9rem] lg:[--h:10.5rem]" />
+          <Reveal i={2} className="mt-8 hidden md:block">
+            <img
+              src={platesImg}
+              alt="Stacked iron weight plates of 10, 2.5 and 1.25 kg"
+              width={1024}
+              height={768}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[16/9] w-full rounded-sm object-cover"
+            />
+          </Reveal>
         </div>
       </div>
     </Section>
@@ -210,6 +236,17 @@ export function HowItWorks() {
           ))}
         </ol>
       </div>
+      <Reveal i={2} className="mt-12 md:mt-16">
+        <img
+          src={loadedBarbellImg}
+          alt="A loaded barbell on the gym floor, a client warming up in the background"
+          width={1024}
+          height={683}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[4/3] w-full rounded-sm object-cover object-[70%_50%] md:aspect-[21/9]"
+        />
+      </Reveal>
     </Section>
   );
 }
@@ -274,9 +311,20 @@ export function Audience() {
   );
   return (
     <Section id="audience" title={audience.title}>
-      <div className="mt-8 grid gap-10 md:grid-cols-2 md:gap-12">
+      <div className="mt-8 grid gap-10 md:grid-cols-2 md:gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.9fr)]">
         {col(audience.yes.title, audience.yes.items, true, 1)}
         {col(audience.no.title, audience.no.items, false, 2)}
+        <Reveal i={3} className="md:col-span-2 lg:col-span-1">
+          <img
+            src={trainerImg}
+            alt="A personal trainer, seen from behind, watching over a busy gym floor"
+            width={1024}
+            height={645}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[16/9] w-full rounded-sm object-cover object-top lg:aspect-[4/5]"
+          />
+        </Reveal>
       </div>
     </Section>
   );

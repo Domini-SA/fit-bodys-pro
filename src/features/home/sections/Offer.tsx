@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 
+import gripImg from '@/assets/photos/barbell-grip-chalk.jpg';
 import { cta, faq, finalCta, plates, pricing } from '@/shared/content';
 import { ButtonLink, cn, container, FaqItem, Plate, PriceTag, Reveal, Section } from '@/shared/design-system';
 import { duration, easing } from '@/shared/motion/tokens';
@@ -39,7 +40,17 @@ export function Faq() {
 export function FinalCta() {
   const reduce = useReducedMotion();
   return (
-    <section id="final" aria-labelledby="final-title" className="bg-ink text-on-ink">
+    <section id="final" aria-labelledby="final-title" className="relative isolate overflow-hidden bg-ink text-on-ink">
+      <img
+        src={gripImg}
+        alt=""
+        width={1024}
+        height={631}
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_40%] opacity-35"
+      />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-ink via-ink/85 to-ink/30" />
       <div className={cn(container, 'py-16 md:py-24')}>
         <div aria-hidden className="flex items-end gap-1.5">
           {plates.map((p, i) => (
